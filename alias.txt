@@ -1,3 +1,4 @@
+alias info="clear && ip a | grep '/24' && cat /etc/os-release"
 alias ll='ls -lha'
 alias c='clear'
 alias help='cat ~/.bashrc | grep alias'
