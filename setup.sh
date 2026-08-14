@@ -9,6 +9,18 @@ echo "Press Enter to continue"
 read junk
 }
 
+# Remove cloud-init if present and Install common programs
+clear
+echo "Checking for presence of cloud-init"
+which cloud-init > /dev/null
+if [ $? = 0 ]
+then
+  echo "Cloud-init detected, removing"
+  sudo apt purge cloud-init -y
+else
+  echo "Cloud-init not installed, continuing"
+fi
+sleep 2
 
 # Get information for configuration
 clear
@@ -34,21 +46,6 @@ echo "Updating the system"
 sudo apt update
 sudo apt dist-upgrade -y
 sleep 2
-
-
-# Remove cloud-init if present and Install common programs
-clear
-echo "Checking for presence of cloud-init"
-which cloud-init > /dev/null
-if [ $? = 0 ]
-then
-  echo "Cloud-init detected, removing"
-  sudo apt purge cloud-init -y
-else
-  echo "Cloud-init not installed, continuing"
-fi
-sleep 2
-
 
 # Install common programs
 clear
