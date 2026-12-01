@@ -103,7 +103,7 @@ then
     echo "Install Dockhand"
     sudo docker run -d --name dockhand --restart unless-stopped -p 3000:3000 -v /var/run/docker.sock:/var/run/docker.sock -v dockhand_data:/app/data fnsys/dockhand:latest
     sleep 5
-    open http://localhost:3000
+    open http://localhost:3000 > /dev/null
 fi
 
 # AI in Docker
@@ -114,7 +114,7 @@ then
     sleep 2
     sudo docker run -d -p 8080:8080 -v ollama:/root/.ollama -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:ollama
     sudo docker exec -it open-webui ollama pull gemma3:1b
-    open http://localhost:8080
+    open http://localhost:8080 > /dev/null
     sleep 1
 fi
 
