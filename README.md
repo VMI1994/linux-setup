@@ -32,7 +32,7 @@ What it does in a nutshell is:
   7. Runs apt autoremove to clean packages
   8. Installs and configures unattended-upgrades and moves config files into place (config is 20auto-upgrades & 50unattended-upgrades)
   9. Installs and configures OpenSSH-server, generates ssh keys and restarts the service
-  10. Installs and configures fail2ban (check jail.local for configuration settings)
+  10. Includes install options for Docker, Dockhand, Ollama with openWebUI in Docker, and NodeJs
   11. Finishes and deletes all downloaded files
 
 
