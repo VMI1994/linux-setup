@@ -68,7 +68,7 @@ sudo apt purge cloud-init -y
 clear
 echo "Updating the system"
 sleep 2
-#sudo apt dist-upgrade -y
+sudo apt dist-upgrade -y
 
 # Install and activate aliases
 clear
