@@ -11,3 +11,4 @@ gparted
 tar
 iftop
 htop
+duf
