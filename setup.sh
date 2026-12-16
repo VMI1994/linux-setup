@@ -113,7 +113,7 @@ then
     echo "Installing ollama AI with hermes agent"
     sleep 2
     curl -fsSL https://ollama.com/install.sh | sh
-    sudo sh -c "ollama serve &"
+    sudo sh -c "OLLAMA_CONTEXT=125000 OLLAMA_FLASH_ATTENTION=true ollama serve &"
     sleep 5
     ollama pull qwen3.5:2b
     clear
