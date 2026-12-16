@@ -52,7 +52,7 @@ clear
 echo "Install Docker & Dockhand?(y/N)"
 read docker
 clear
-echo "Install Ollama AI and OpenWebui in docker?(y/N)"
+echo "Install Ollama AI and hermes agent?(y/N)"
 read ai
 clear
 echo "Install Nodejs and pm2?(y/N)"
@@ -110,16 +110,18 @@ fi
 if [ $ai = "y" ]
 then
     clear
-    echo "Installing ollama AI with openwebui"
+    echo "Installing ollama AI with hermes agent"
     sleep 2
     curl -fsSL https://ollama.com/install.sh | sh
     sudo sh -c "ollama serve &"
     sleep 5
     ollama pull qwen3.5:2b
-    docker run -d -p 8080:8080 -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-    sleep 10
-    open http://localhost:8080 > /dev/null
-    sleep 1
+    clear
+    echo "installing hermes agent"
+    curl -fsSL https://hermesagent.com/install.sh | bash
+    clear
+    echo "hermes agent is installed"
+    sleep 5
 fi
 
 # Nodejs
