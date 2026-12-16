@@ -106,23 +106,6 @@ then
     open http://localhost:3000 > /dev/null
 fi
 
-# AI in Docker
-if [ $ai = "y" ]
-then
-    clear
-    echo "Installing ollama AI with hermes agent"
-    sleep 2
-    curl -fsSL https://ollama.com/install.sh | sh
-    sleep 5
-    sudo cp ollama.service /etc/systemd/system/ollama.service
-    sudo systemctl daemon-reload
-    sudo systemctl restart ollama.service
-    clear
-    echo "installing hermes agent"
-    ollama launch hermes --model qwen3.5:2b
-    sleep 5
-fi
-
 # Nodejs
 if [ $node = "y" ]
 then
@@ -151,6 +134,23 @@ then
     echo $cmd | bash
 fi
 
+# AI in Docker
+if [ $ai = "y" ]
+then
+    clear
+    echo "Installing ollama AI with hermes agent"
+    sleep 2
+    sudo ubuntu-drivers install -y
+    curl -fsSL https://ollama.com/install.sh | sh
+    sleep 5
+    sudo cp ollama.service /etc/systemd/system/ollama.service
+    sudo systemctl daemon-reload
+    sudo systemctl restart ollama.service
+    clear
+    echo "installing hermes agent"
+    ollama launch hermes --model qwen3.5:2b
+    sleep 5
+fi
 echo "Setup is Complete"
 cd ~
 exec bash
