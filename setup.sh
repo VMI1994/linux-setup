@@ -116,8 +116,8 @@ then
     sudo sh -c "ollama serve &"
     sleep 5
     ollama pull qwen3.5:2b
-    docker run -d -p 8080:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
-    sudo docker exec -it open-webui ollama pull qwen3.5:2b
+    docker run -d -p 8080:8080 -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:main
+    sleep 10
     open http://localhost:8080 > /dev/null
     sleep 1
 fi
