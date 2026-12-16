@@ -112,8 +112,8 @@ then
     clear
     echo "Installing ollama AI with openwebui"
     sleep 2
-    sudo docker run -d -p 8080:8080 -v ollama:/root/.ollama -v open-webui:/app/backend/data --name open-webui --restart always ghcr.io/open-webui/open-webui:ollama
-    sudo docker exec -it open-webui ollama pull gemma3:1b
+    sudo docker run -d -p 8080:8080 -v ollama:/root/.ollama -v open-webui:/app/backend/data -e "OLLAMA_CONTEXT_LENGTH=125000" --name open-webui --restart always ghcr.io/open-webui/open-webui:ollama
+    sudo docker exec -it open-webui ollama pull qwen3.5:2b
     open http://localhost:8080 > /dev/null
     sleep 1
 fi
