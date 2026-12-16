@@ -113,9 +113,10 @@ then
     echo "Installing ollama AI with hermes agent"
     sleep 2
     curl -fsSL https://ollama.com/install.sh | sh
-
-    #sudo sh -c "ollama serve &"
     sleep 5
+    sudo cp ollama.service /etc/systemd/system/ollama.service
+    sudo systemctl daemon-reload
+    sudo systemctl restart ollama.service
     clear
     echo "installing hermes agent"
     ollama launch hermes --model qwen3.5:2b
