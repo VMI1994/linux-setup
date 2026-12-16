@@ -153,6 +153,5 @@ then
 fi
 
 echo "Setup is Complete"
-cd ..
-rm -rf linux-setup
+cd ~
 exec bash
