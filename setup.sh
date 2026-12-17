@@ -6,7 +6,7 @@ echo "Installing dependencies"
 sleep 2
 sudo apt update
 # Create list of apps to install from apps.txt
-apps=(`cat apps.txt`)
+apps=$(cat apps.txt)
 noofelements=${#apps[*]}
 counter=0
 list=("")
