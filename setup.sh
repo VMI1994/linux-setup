@@ -147,9 +147,11 @@ then
     sudo systemctl restart ollama.service
     clear
     echo "installing hermes agent"
-    ollama launch hermes --model qwen3.5:2b
+    ollama launch hermes --model qwen3.5:4b
+    hermes webapp &
     sleep 5
 fi
+
 echo "Setup is Complete"
 cd ~
 exec bash
