@@ -140,7 +140,6 @@ then
     clear
     echo "Installing ollama AI with hermes agent"
     sleep 2
-    sudo ubuntu-drivers install -y
     curl -fsSL https://ollama.com/install.sh | sh
     sleep 5
     sudo cp ollama.service /etc/systemd/system/ollama.service
