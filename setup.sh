@@ -149,7 +149,7 @@ then
     sudo sh -c "ollama pull qwen3.5:9b & >/dev/null"
     clear
     echo "installing hermes agent"
-    ollama launch hermes --model qwen3.5:4b
+    ollama launch hermes --model qwen3.5:9b
     hermes webapp &
     sleep 5
 fi
