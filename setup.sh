@@ -130,8 +130,7 @@ then
     echo "PM2 Process manager will now be installed"
     npm install pm2@latest -g
     sleep 2
-    cmd=$(pm2 startup | grep sudo)
-    echo $cmd | bash
+    pm2 startup
 fi
 
 # AI in Docker
